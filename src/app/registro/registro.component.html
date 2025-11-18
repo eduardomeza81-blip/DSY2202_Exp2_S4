@@ -1,0 +1,100 @@
+<main class="container py-4">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-10 col-lg-8">
+      <div class="card shadow-sm">
+        <div class="card-body p-4">
+          <h1 class="h4 mb-3">Registro de compradores de Ludomanía</h1>
+          <p class="text-muted small">
+            Formulario adaptado a Angular usando <code>[(ngModel)]</code> para enlazar campos
+            con variables en el archivo <code>.ts</code>, sin incluir validaciones js personalizadas.
+          </p>
+
+          <form (ngSubmit)="onSubmit()" #f="ngForm" novalidate>
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label">Nombre completo</label>
+                <input type="text" class="form-control" name="nombreCompleto"
+                       [(ngModel)]="modelo.nombreCompleto" required>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label class="form-label">Correo electrónico</label>
+                <input type="email" class="form-control" name="correo"
+                       [(ngModel)]="modelo.correo" required>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label class="form-label">Teléfono</label>
+                <input type="tel" class="form-control" name="telefono"
+                       [(ngModel)]="modelo.telefono">
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label class="form-label">Comuna</label>
+                <input type="text" class="form-control" name="comuna"
+                       [(ngModel)]="modelo.comuna">
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label class="form-label">Región</label>
+                <select class="form-select" name="region"
+                        [(ngModel)]="modelo.region">
+                  <option value="">Selecciona una región</option>
+                  <option *ngFor="let r of regiones" [value]="r">{{ r }}</option>
+                </select>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label class="form-label">Juego favorito</label>
+                <select class="form-select" name="juegoFavorito"
+                        [(ngModel)]="modelo.juegoFavorito">
+                  <option value="">Selecciona un juego</option>
+                  <option *ngFor="let j of juegosFavoritos" [value]="j">{{ j }}</option>
+                </select>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label class="form-label">Fecha de nacimiento (mayor a 13 años)</label>
+                <input type="date" class="form-control" name="fechaNac"
+                       [(ngModel)]="modelo.fechaNac">
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label class="form-label">Contraseña</label>
+                <input type="password" class="form-control" name="password1"
+                       [(ngModel)]="modelo.password1" required>
+              </div>
+
+              <div class="col-12 col-md-6">
+                <label class="form-label">Repetir contraseña</label>
+                <input type="password" class="form-control" name="password2"
+                       [(ngModel)]="modelo.password2" required>
+              </div>
+
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="aceptaNovedades"
+                         name="aceptaNovedades"
+                         [(ngModel)]="modelo.aceptaNovedades">
+                  <label class="form-check-label" for="aceptaNovedades">
+                    Acepto recibir novedades y ofertas de Ludomanía.
+                  </label>
+                </div>
+              </div>
+
+              <div class="col-12 d-flex gap-2 mt-3">
+                <button type="submit" class="btn btn-primary">Enviar</button>
+                <button type="button" class="btn btn-outline-secondary" (click)="limpiar()">Limpiar</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="alert alert-success mt-3" *ngIf="enviado">
+            Gracias {{ modelo.nombreCompleto || 'visitante' }}. Tu registro fue recibido de forma
+            simulada. (Mensaje mostrado usando <code>*ngIf</code> y <code>[(ngModel)]</code>).
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
